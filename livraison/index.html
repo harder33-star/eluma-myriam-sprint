@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tes livrables Sprint — Myriam Payet | ELUMA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Serif+Display:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deep: #343A3F;
+      --text: #202629;
+      --bg: #F6F2EC;
+      --bg2: #E6DED6;
+      --red: #E13B56;
+      --soft: #CDBFB6;
+      --font-serif: 'Noto Serif Display', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: var(--deep);
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--red);
+    }
+    .header-brand {
+      font-family: var(--font-serif);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 1.25rem;
+    }
+    .header h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--bg);
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+    }
+    .header h1 span { color: var(--red); }
+    .header-sub {
+      font-size: 1rem;
+      color: rgba(246,242,236,0.65);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .header-sub strong { color: var(--bg); }
+
+    /* ── INTRO ── */
+    .intro {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 1rem;
+      text-align: center;
+    }
+    .intro p {
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: #555;
+    }
+    .intro strong { color: var(--deep); }
+
+    /* ── CARDS SECTION ── */
+    .cards-section {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .card:hover {
+      box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem 1.5rem 0;
+    }
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.5rem;
+    }
+    .card-icon--roadmap { background: #E8F5E9; }
+    .card-icon--sprint { background: #FFF0F2; }
+    .card-icon--kit { background: #EDE7F6; }
+
+    .card-header {
+      flex: 1;
+      min-width: 0;
+    }
+    .card-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 0.2rem;
+    }
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--deep);
+    }
+
+    .card-body {
+      padding: 1rem 1.5rem;
+    }
+    .card-body p {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: #555;
+    }
+
+    .card-footer {
+      padding: 0 1.5rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .card-meta {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .tag-html { background: #E8F5E9; color: #2E7D32; }
+    .tag-pptx { background: #FFF3E0; color: #E65100; }
+    .tag-interactive { background: #E3F2FD; color: #1565C0; }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--deep);
+      color: var(--bg);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-download:hover {
+      background: var(--red);
+      transform: scale(1.02);
+    }
+    .btn-download svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ── CALLOUT ── */
+    .callout {
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      padding: 0 1.5rem;
+    }
+    .callout-inner {
+      background: var(--deep);
+      color: var(--bg);
+      padding: 1.5rem 1.75rem;
+      border-radius: 12px;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+    }
+    .callout-inner strong { color: var(--red); }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--deep);
+      color: rgba(246,242,236,0.4);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.75rem;
+      margin-top: auto;
+    }
+    .footer strong { color: var(--bg); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .header { padding: 2rem 1.25rem 2rem; }
+      .card-top { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+      .card-footer { flex-direction: column; align-items: stretch; }
+      .btn-download { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-brand">ELUMA — Espace Client</div>
+    <h1>Tes livrables, <span>Myriam</span>.</h1>
+    <p class="header-sub">Sprint Pivot High Ticket — Avril 2026<br>Préparé par <strong>Mehdi Benlahoucine</strong></p>
+  </div>
+
+  <div class="intro">
+    <p>Voici les 3 documents de ton sprint. Chacun a un rôle précis — je t'explique à quoi il sert et comment l'utiliser. <strong>Télécharge-les, lis-les dans l'ordre, et on attaque.</strong></p>
+  </div>
+
+  <div class="cards-section">
+
+    <!-- CARD 1 — Sprint Pivot -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-icon card-icon--sprint">🎯</div>
+        <div class="card-header">
+          <div class="card-label">Document 1 — Lis-le en premier</div>
+          <div class="card-title">Sprint Pivot High Ticket</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>C'est ton plan de bataille pour les 10 prochains jours. Il t'explique la méthode, les exercices à faire à chaque phase, et ce que tu dois me rendre. Lis-le une fois en entier pour avoir la vision globale avant de commencer quoi que ce soit.</p>
+      </div>
+      <div class="card-footer">
+        <div class="card-meta">
+          <span class="card-tag tag-pptx">Présentation</span>
+          <span class="card-tag tag-interactive">15 slides</span>
+        </div>
+        <a href="20260404_2014_Sprint_Pivot_HighTicket_Myriam.pptx" download class="btn-download">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+          Télécharger
+        </a>
+      </div>
+    </div>
+
+    <!-- CARD 2 — Roadmap -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-icon card-icon--roadmap">✅</div>
+        <div class="card-header">
+          <div class="card-label">Document 2 — Ta checklist quotidienne</div>
+          <div class="card-title">Roadmap Sprint Interactive</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Ta feuille de route jour par jour, avec les 22 actions du sprint. Clique sur chaque tâche pour la cocher — la barre de progression se met à jour en temps réel. Garde cette page ouverte dans ton navigateur pendant tout le sprint.</p>
+      </div>
+      <div class="card-footer">
+        <div class="card-meta">
+          <span class="card-tag tag-html">Page web</span>
+          <span class="card-tag tag-interactive">Interactive</span>
+        </div>
+        <a href="20260404_1938_Roadmap_Sprint_Myriam.html" download class="btn-download">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+          Télécharger
+        </a>
+      </div>
+    </div>
+
+    <!-- CARD 3 — Starter Kit -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-icon card-icon--kit">🤖</div>
+        <div class="card-header">
+          <div class="card-label">Document 3 — Ton outil de travail</div>
+          <div class="card-title">Starter Kit Claude Cowork</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Ton guide pour utiliser Claude comme assistant business pendant le sprint. Il contient 2 skills prêts à l'emploi (contexte business + journal de fondatrice), les prompts à copier-coller, et des astuces concrètes. Suis le setup technique et encode les skills avant de commencer le sprint.</p>
+      </div>
+      <div class="card-footer">
+        <div class="card-meta">
+          <span class="card-tag tag-pptx">Présentation</span>
+          <span class="card-tag tag-interactive">16 slides</span>
+        </div>
+        <a href="20260404_2100_Starter_Kit_Claude_Cowork_v2_Myriam.pptx" download class="btn-download">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+          Télécharger
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout">
+    <div class="callout-inner">
+      <strong>L'ordre compte :</strong> Lis d'abord le Sprint Pivot pour comprendre la vision globale. Ensuite, ouvre la Roadmap pour voir le détail jour par jour. Puis configure Claude avec le Starter Kit pour qu'il t'accompagne dès le Jour 1. Si tu as la moindre question, tu sais où me trouver.
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>ELUMA SRL</strong> — Espace Client<br>
+    Sprint Pivot High Ticket — Myriam Payet — Avril 2026<br>
+    Préparé par Mehdi Benlahoucine
+  </div>
+
+</body>
+</html>

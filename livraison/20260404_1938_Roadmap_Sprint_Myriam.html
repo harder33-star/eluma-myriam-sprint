@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roadmap Sprint — Myriam Payet | ELUMA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Serif+Display:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deep: #343A3F;
+      --text: #202629;
+      --bg: #F6F2EC;
+      --bg2: #E6DED6;
+      --red: #E13B56;
+      --soft: #CDBFB6;
+      --green: #4A9D6E;
+      --green-light: #E8F5E9;
+      --amber: #E8A838;
+      --amber-light: #FFF8E1;
+      --font-serif: 'Noto Serif Display', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: var(--deep);
+      padding: 2rem 1.5rem;
+      border-bottom: 4px solid var(--red);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .header-brand {
+      font-family: var(--font-serif);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 0.5rem;
+    }
+    .header h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 700;
+      color: var(--bg);
+      margin-bottom: 0.5rem;
+    }
+    .header h1 span { color: var(--red); }
+    .header-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+    .meta-item {
+      font-size: 0.8125rem;
+      color: rgba(246,242,236,0.6);
+    }
+    .meta-item strong { color: var(--bg); }
+
+    /* Progress bar */
+    .progress-section {
+      background: var(--bg2);
+      padding: 1.25rem 1.5rem;
+    }
+    .progress-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .progress-label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--deep);
+    }
+    .progress-count {
+      font-size: 0.8125rem;
+      color: var(--deep);
+      font-weight: 600;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--soft);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+
+    /* Main */
+    .main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    /* Phase card */
+    .phase {
+      margin-bottom: 2rem;
+    }
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .phase-day {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 60px;
+      height: 32px;
+      background: var(--red);
+      color: white;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      border-radius: 4px;
+      padding: 0 0.75rem;
+      flex-shrink: 0;
+    }
+    .phase-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--deep);
+    }
+
+    /* Task card */
+    .task {
+      background: white;
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .task:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .task.completed {
+      background: var(--green-light);
+    }
+    .task.completed .task-name {
+      text-decoration: line-through;
+      color: #666;
+    }
+
+    /* Custom checkbox */
+    .task-check {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--soft);
+      border-radius: 4px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .task.completed .task-check {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .task.completed .task-check::after {
+      content: "✓";
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .task-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .task-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--deep);
+      margin-bottom: 0.25rem;
+    }
+    .task-details {
+      font-size: 0.8125rem;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .task-meta {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .task-time {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--deep);
+      background: var(--bg2);
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .task-tool {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .tool-cowork { background: #E8EAF6; color: #3949AB; }
+    .tool-papier { background: #FFF3E0; color: #E65100; }
+    .tool-whatsapp { background: #E8F5E9; color: #2E7D32; }
+    .tool-call { background: #FCE4EC; color: #C62828; }
+    .tool-claude { background: #F3E5F5; color: #7B1FA2; }
+
+    /* Callout box */
+    .callout {
+      background: var(--deep);
+      color: var(--bg);
+      padding: 1.25rem;
+      border-radius: 6px;
+      margin: 1.5rem 0;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+    .callout strong { color: var(--red); }
+
+    /* Separator */
+    .phase + .phase { border-top: 1px solid var(--soft); padding-top: 2rem; }
+
+    /* Footer */
+    .footer {
+      background: var(--deep);
+      color: rgba(246,242,236,0.4);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.75rem;
+      margin-top: 2rem;
+    }
+    .footer strong { color: var(--bg); }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .task { flex-wrap: wrap; }
+      .task-meta { width: 100%; margin-top: 0.5rem; }
+      .header-meta { flex-direction: column; gap: 0.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-brand">ELUMA — Espace Client</div>
+      <h1>Roadmap Sprint <span>Pivot High Ticket</span></h1>
+      <div class="header-meta">
+        <div class="meta-item"><strong>Myriam Payet</strong></div>
+        <div class="meta-item">Sprint : 10 jours</div>
+        <div class="meta-item">Mentor : Mehdi Benlahoucine</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-inner">
+      <div class="progress-header">
+        <span class="progress-label">Progression du sprint</span>
+        <span class="progress-count" id="progressCount">0 / 22 actions</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="callout">
+      <strong>Comment utiliser cette roadmap :</strong> Clique sur une tâche pour la marquer comme terminée. La barre de progression se met à jour automatiquement. Tu peux imprimer cette page ou la garder ouverte dans ton navigateur pendant tout le sprint. C'est aussi un aperçu de ce qu'un espace client pourrait ressembler dans ton propre business.
+    </div>
+
+    <!-- PHASE 1 -->
+    <div class="phase">
+      <div class="phase-header">
+        <span class="phase-day">J1-2</span>
+        <span class="phase-title">Qui es-tu, Myriam ?</span>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Exercice miroir inversé</div>
+          <div class="task-details">Recopier les feedbacks (Mylène, Elodie, Mirella, MLM/SelfBar, analyses anti-scam), noter les phrases Shannon qui résonnent, trouver le point commun.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">~1h</span>
+          <span class="task-tool tool-papier">Papier / Claude</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Inventaire des preuves</div>
+          <div class="task-details">Lister TOUT ce qui prouve ta valeur : feedbacks, moments de changement, compétences, retours spontanés.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">~30min</span>
+          <span class="task-tool tool-papier">Papier / Claude</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Envoyer le document brut à Mehdi</div>
+          <div class="task-details">Texte brut, pas formaté. C'est la matière première.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">5min</span>
+          <span class="task-tool tool-whatsapp">WhatsApp</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Call d'ajustement avec Mehdi</div>
+          <div class="task-details">Mehdi relit, challenge, aide à voir ce que tu ne vois pas encore.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">20-30min</span>
+          <span class="task-tool tool-call">Call</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase">
+      <div class="phase-header">
+        <span class="phase-day">J3-4</span>
+        <span class="phase-title">Ton persona — ta cliente idéale</span>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Choisir ton sous-segment</div>
+          <div class="task-details">Mamans au foyer ? Salariées en reconversion ? Angle commun ? UN choix clair.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">15min</span>
+          <span class="task-tool tool-whatsapp">WhatsApp</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Remplir le template persona (8 dimensions)</div>
+          <div class="task-details">Profil démo, journée type, pensées nocturnes, douleurs profondes, influences, déclencheur, objections, GAIN. Imagine LE personnage qui te fait dire "wahou, j'ai envie de l'accompagner."</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">1h30-2h</span>
+          <span class="task-tool tool-papier">Papier + Claude</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Appel découverte informel (optionnel)</div>
+          <div class="task-details">Appeler 1-2 personnes de ton réseau qui correspondent à ta cible. 20 min, tu écoutes.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">~40min</span>
+          <span class="task-tool tool-call">Call</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Itérer le persona avec Claude</div>
+          <div class="task-details">Copier ton brouillon, demander à Claude de challenger la profondeur des douleurs et vérifier que tu ne projettes pas tes propres blocages.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">30min</span>
+          <span class="task-tool tool-claude">Claude</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Call challenge persona avec Mehdi</div>
+          <div class="task-details">Mehdi vérifie la profondeur, les incohérences, les trous.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">20-30min</span>
+          <span class="task-tool tool-call">Call</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase">
+      <div class="phase-header">
+        <span class="phase-day">J4-5</span>
+        <span class="phase-title">Ton positionnement</span>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Écrire 3-5 versions de ta phrase de positionnement</div>
+          <div class="task-details">"J'aide [QUI] à passer de [A] à [B] en commençant par [MÉTHODE]." Même maladroites. La bonne sortira de l'itération.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">45min</span>
+          <span class="task-tool tool-papier">Papier + Claude</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Écrire 3 descriptions courtes</div>
+          <div class="task-details">Pour ton profil Facebook, Instagram, et lead magnet. 2-3 lignes chacune.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">30min</span>
+          <span class="task-tool tool-claude">Claude</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Itération live avec Mehdi</div>
+          <div class="task-details">Call ou WhatsApp. On affine jusqu'à ce que ça sonne juste ET que tu sois fière de le dire à voix haute.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">20min</span>
+          <span class="task-tool tool-call">Call / WhatsApp</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="phase">
+      <div class="phase-header">
+        <span class="phase-day">J5-7</span>
+        <span class="phase-title">Ton offre + méthode diagnostic</span>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Construire ta fiche offre 1 page</div>
+          <div class="task-details">Ce que la cliente reçoit, nombre de séances, durée, prix (800€), promesse de transformation. Pas de jargon.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">1h-1h30</span>
+          <span class="task-tool tool-cowork">Cowork</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Lire la trame diagnostic neuro (envoyée par Mehdi)</div>
+          <div class="task-details">4 étapes : neuro-connexion, frustrations, insights, présentation adaptée. C'est ta méthode de travail.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">30min</span>
+          <span class="task-tool tool-papier">Lecture</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Identifier 3-5 frustrations + écrire tes insights</div>
+          <div class="task-details">Pour chaque frustration courante de ta cible, écris TON insight (ta façon de voir le problème autrement).</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">1h</span>
+          <span class="task-tool tool-papier">Papier + Claude</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Entraînement à voix haute</div>
+          <div class="task-details">Appelle une amie et teste le flux diagnostic. C'est comme un répétition générale.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">30min</span>
+          <span class="task-tool tool-call">Call amie</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Call validation offre + simulation avec Mehdi</div>
+          <div class="task-details">Validation de la fiche offre + simulation : Mehdi joue la cliente, tu joues la coach.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">30min</span>
+          <span class="task-tool tool-call">Call</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 5 -->
+    <div class="phase">
+      <div class="phase-header">
+        <span class="phase-day">J7-8</span>
+        <span class="phase-title">Communication</span>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Mettre à jour ta bio Facebook</div>
+          <div class="task-details">Nouveau positionnement. Exit l'ancienne description.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">20min</span>
+          <span class="task-tool tool-claude">Claude</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Écrire ton post d'annonce</div>
+          <div class="task-details">Pas "je lance une offre." Storytelling : "Voilà ce que j'ai compris ces dernières semaines." Le post le plus puissant que tu puisses écrire.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">45min</span>
+          <span class="task-tool tool-claude">Papier + Claude</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Créer ton script d'appel découverte</div>
+          <div class="task-details">5-7 questions basées sur ta méthode diagnostic. Pour qualifier ET comprendre — pas pour vendre.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">30min</span>
+          <span class="task-tool tool-cowork">Cowork</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Validation par Mehdi avant publication</div>
+          <div class="task-details">Envoyer bio + post + script. Mehdi valide ou itère.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">15min</span>
+          <span class="task-tool tool-whatsapp">WhatsApp</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 6 -->
+    <div class="phase">
+      <div class="phase-header">
+        <span class="phase-day">J8-9</span>
+        <span class="phase-title">Terrain — Premiers appels</span>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Contacter 5-10 personnes</div>
+          <div class="task-details">Anciens contacts, leads du lead magnet, réseau. Proposer des appels découverte gratuits de 20 min.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">1h</span>
+          <span class="task-tool tool-whatsapp">WhatsApp / DM</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Faire les appels + prendre des notes</div>
+          <div class="task-details">Appliquer le script diagnostic. Écouter. Pour chaque appel : ce qui a résonné, ce qui a bloqué, ressenti, fit persona.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">2-3h</span>
+          <span class="task-tool tool-call">Calls</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Debrief avec Mehdi</div>
+          <div class="task-details">Ajustements en temps réel. Identifier les 1-3 meilleurs fits pour la proposition.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">20min</span>
+          <span class="task-tool tool-whatsapp">WhatsApp / Vocal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 7 -->
+    <div class="phase">
+      <div class="phase-header">
+        <span class="phase-day">J9-10</span>
+        <span class="phase-title">Première proposition à 800€</span>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Préparer le message / script de proposition</div>
+          <div class="task-details">Message clair : transformation personnalisée, 8 semaines, toi et moi en live, 800€.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">30min</span>
+          <span class="task-tool tool-claude">Claude</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Validation par Mehdi avant envoi</div>
+          <div class="task-details">Mehdi valide le message / le script. Ajuste si nécessaire.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">10min</span>
+          <span class="task-tool tool-whatsapp">WhatsApp</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Envoyer / faire la proposition</div>
+          <div class="task-details">1-3 personnes identifiées. C'est LE moment. Même un "non" est de la data.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">Variable</span>
+          <span class="task-tool tool-call">Call / WhatsApp</span>
+        </div>
+      </div>
+
+      <div class="task" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-content">
+          <div class="task-name">Debrief final avec Mehdi</div>
+          <div class="task-details">Qu'est-ce qui a marché, qu'est-ce qui a bloqué, comment on itère pour la suite.</div>
+        </div>
+        <div class="task-meta">
+          <span class="task-time">30min</span>
+          <span class="task-tool tool-call">Call</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <strong>ELUMA SRL</strong> — Espace Client (Preview)<br>
+    Ce dashboard est un aperçu de ce qu'un espace client pourrait ressembler.<br>
+    Sprint Pivot High Ticket — Myriam Payet — Avril 2026
+  </div>
+
+  <script>
+    function toggleTask(el) {
+      el.classList.toggle('completed');
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const tasks = document.querySelectorAll('.task');
+      const completed = document.querySelectorAll('.task.completed');
+      const total = tasks.length;
+      const done = completed.length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('progressCount').textContent = done + ' / ' + total + ' actions';
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    // Initialize
+    updateProgress();
+  </script>
+
+</body>
+</html>
