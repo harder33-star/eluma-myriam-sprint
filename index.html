@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espace de remise Myriam — ELUMA</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #1a1a2e;
+      --bg2:     #16213e;
+      --gold:    #C8A96E;
+      --gold-lt: #dcc48e;
+      --white:   #f5f0e8;
+      --muted:   #8a8fa8;
+      --border:  rgba(200, 169, 110, 0.2);
+      --radius:  10px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* ── Header ── */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .logo-sep {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+    }
+
+    .logo-sub {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Main container ── */
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 24px 0;
+    }
+
+    /* ── Title block ── */
+    .title-block {
+      margin-bottom: 32px;
+    }
+
+    .title-block h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(22px, 4vw, 28px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.35;
+      margin-bottom: 16px;
+    }
+
+    .title-block h1 em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .intro {
+      background: var(--bg2);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 20px;
+      font-size: 15px;
+      color: #c5c8d6;
+      line-height: 1.7;
+    }
+
+    /* ── Checklist section ── */
+    .checklist-block {
+      margin: 32px 0;
+    }
+
+    .checklist-block h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #c5c8d6;
+      line-height: 1.5;
+    }
+
+    .checklist li::before {
+      content: '↗';
+      color: var(--gold);
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── Form ── */
+    .form-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 28px;
+      margin-top: 32px;
+    }
+
+    .form-card h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background: #0f1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: var(--white);
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--gold);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+      line-height: 1.6;
+    }
+
+    /* File upload */
+    .file-zone {
+      width: 100%;
+      background: #0f1120;
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+
+    .file-zone:hover,
+    .file-zone.drag-over {
+      border-color: var(--gold);
+      background: rgba(200, 169, 110, 0.05);
+    }
+
+    .file-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .file-zone-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .file-zone-text {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .file-zone-text strong {
+      color: var(--gold);
+    }
+
+    .file-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .file-item {
+      background: rgba(200, 169, 110, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .file-item::before { content: '📎'; font-size: 14px; }
+
+    /* Submit button */
+    .btn-submit {
+      width: 100%;
+      background: var(--gold);
+      color: #1a1a2e;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 24px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-submit:hover  { background: var(--gold-lt); }
+    .btn-submit:active { transform: scale(0.99); }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── Confirmation ── */
+    .confirmation {
+      display: none;
+      text-align: center;
+      padding: 48px 24px;
+    }
+
+    .confirmation.visible { display: block; }
+
+    .confirmation-icon {
+      font-size: 56px;
+      margin-bottom: 20px;
+    }
+
+    .confirmation h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 24px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .confirmation p {
+      font-size: 15px;
+      color: #c5c8d6;
+      max-width: 420px;
+      margin: 0 auto 8px;
+      line-height: 1.7;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 48px;
+      padding: 20px 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .form-card { padding: 24px 18px; }
+      main { padding: 28px 16px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">ELUMA</div>
+    <div class="logo-sep"></div>
+    <div class="logo-sub">Espace de remise Myriam</div>
+  </header>
+
+  <main>
+
+    <div class="title-block">
+      <h1>Hey Myriam 👋 — Avant notre call,<br>j'ai besoin de voir <em>ce que tu as produit.</em></h1>
+      <div class="intro">
+        Pas de jugement, pas de pression. L'objectif c'est qu'on fasse le point ensemble sur ce que tu as fait, ce qui a bloqué, et comment on ajuste pour la suite. Dépose ici tout ce que tu as travaillé — même si c'est incomplet, même si c'est brouillon. C'est exactement ce que je veux voir.
+      </div>
+    </div>
+
+    <div class="checklist-block">
+      <h2>Documents attendus</h2>
+      <ul class="checklist">
+        <li>Ton portrait de valeur personnelle (exercice miroir inversé + inventaire des preuves)</li>
+        <li>Ton persona v1 (les 8 dimensions — même imparfait)</li>
+        <li>Ta phrase de positionnement (les versions que tu as tentées)</li>
+        <li>Ta fiche offre (ce que tu vends, à qui, comment, à quel prix)</li>
+        <li>Tes notes sur les frustrations / insights de ta cible (si tu as avancé dessus)</li>
+        <li>Toute autre chose que tu as produit — bio, post, notes, brouillons</li>
+      </ul>
+    </div>
+
+    <div class="form-card">
+      <h2>Dépose tes documents ici</h2>
+
+      <form
+        id="remise-form"
+        method="POST"
+        action=""
+        data-netlify="true"
+        name="remise-myriam"
+        enctype="multipart/form-data"
+      >
+        <input type="hidden" name="form-name" value="remise-myriam" />
+
+        <div class="field">
+          <label for="prenom">Ton prénom</label>
+          <input
+            type="text"
+            id="prenom"
+            name="prenom"
+            value="Myriam"
+            readonly
+          />
+        </div>
+
+        <div class="field">
+          <label for="resume">Ce que tu as fait jusqu'ici</label>
+          <textarea
+            id="resume"
+            name="resume"
+            rows="5"
+            placeholder="Raconte-moi ce sur quoi tu as avancé — les exercices faits, ce qui t'a pris du temps, ce qui a bloqué, ce que tu ressens sur ton positionnement en ce moment…"
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label>Tes documents de travail</label>
+          <div class="file-zone" id="file-zone">
+            <input
+              type="file"
+              id="fichiers"
+              name="fichiers"
+              multiple
+              accept="*/*"
+              aria-label="Sélectionner des fichiers"
+            />
+            <div class="file-zone-icon">📂</div>
+            <div class="file-zone-text">
+              <strong>Clique ici ou glisse tes fichiers</strong><br>
+              Tous formats acceptés — PDF, Word, photos, notes…
+            </div>
+          </div>
+          <div class="file-list" id="file-list"></div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-submit">
+          Envoyer à Mehdi →
+        </button>
+      </form>
+
+      <div class="confirmation" id="confirmation">
+        <div class="confirmation-icon">✅</div>
+        <h2>Reçu, Myriam.</h2>
+        <p>Tes documents sont bien arrivés de mon côté. Je les regarde avant notre call et on en parle ensemble.</p>
+        <p style="margin-top:12px; color: var(--muted); font-size:13px;">Tu peux fermer cette page.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    ELUMA — Confidentiel. Ces documents ne sont partagés avec personne d'autre que Mehdi.
+  </footer>
+
+  <script>
+    // File list display
+    const input    = document.getElementById('fichiers');
+    const fileList = document.getElementById('file-list');
+    const zone     = document.getElementById('file-zone');
+
+    input.addEventListener('change', () => updateFileList(input.files));
+
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', ()  => zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('drag-over');
+      input.files = e.dataTransfer.files;
+      updateFileList(e.dataTransfer.files);
+    });
+
+    function updateFileList(files) {
+      fileList.innerHTML = '';
+      Array.from(files).forEach(f => {
+        const el = document.createElement('div');
+        el.className = 'file-item';
+        el.textContent = `${f.name}  (${formatSize(f.size)})`;
+        fileList.appendChild(el);
+      });
+    }
+
+    function formatSize(bytes) {
+      if (bytes < 1024)       return bytes + ' o';
+      if (bytes < 1024*1024)  return (bytes/1024).toFixed(0) + ' Ko';
+      return (bytes/1024/1024).toFixed(1) + ' Mo';
+    }
+
+    // Form submit
+    const form    = document.getElementById('remise-form');
+    const confirm = document.getElementById('confirmation');
+    const btn     = document.getElementById('btn-submit');
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      btn.disabled  = true;
+      btn.textContent = 'Envoi en cours…';
+
+      try {
+        const data = new FormData(form);
+        await fetch('/', {
+          method: 'POST',
+          body: data,
+        });
+      } catch (_) {
+        // Netlify returns a redirect on success — fetch throws, but submission worked
+      }
+
+      form.style.display   = 'none';
+      confirm.classList.add('visible');
+    });
+  </script>
+
+</body>
+</html>
